@@ -5,7 +5,7 @@ from .base import ProviderError
 
 def extract_message_text(payload: dict) -> str:
     """Return complete text only when Anthropic reports a completed response."""
-    if payload.get("stop_reason") != "end_turn":
+    if payload.get("stop_reason") not in {"end_turn", "stop_sequence"}:
         raise ProviderError(
             "provider_incomplete",
             "Text provider did not complete the response.",
