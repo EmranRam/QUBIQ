@@ -10,14 +10,16 @@ export default function HomePage() {
       </nav>
 
       <section className="hero">
-        <p className="eyebrow">ONE WORKSPACE · THREE PLATFORMS</p>
+        <p className="eyebrow">ONE WORKSPACE · WEB FIRST</p>
         <h1>Make your next idea real.</h1>
         <p className="intro">
           QUBIQ is being built as one creative AI workspace for text, images,
           video, voice, editing, and translation.
         </p>
         <div className="platforms">
-          <span>WEB</span><span>iOS</span><span>ANDROID</span>
+          <span>WEB · IN DEVELOPMENT</span>
+          <span>iOS · PLANNED</span>
+          <span>ANDROID · PLANNED</span>
         </div>
         <StoryboardForm />
       </section>
