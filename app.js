@@ -11,7 +11,10 @@ let latestStoryboard = "";
 styleButtons.forEach((button) => {
   button.addEventListener("click", () => {
     selectedStyle = button.dataset.style;
-    styleButtons.forEach((item) => item.classList.toggle("active", item === button));
+    styleButtons.forEach((item) => {
+      item.classList.toggle("active", item === button);
+      item.setAttribute("aria-pressed", String(item === button));
+    });
   });
 });
 
@@ -134,7 +137,7 @@ form.addEventListener("submit", (event) => {
 
   const language = document.querySelector("#language").value;
   const duration = document.querySelector("#duration").value;
-  const lines = templates[language][selectedStyle].map((line) => line.replaceAll("{topic}", topic));
+  const lines = templates[language][selectedStyle].map((line) => line.replaceAll("{topic}", () => topic));
   const times = makeTimes(duration);
   const titlePrefixes = {
     English: "Video idea", Russian: "Видео", Azerbaijani: "Video",
