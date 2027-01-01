@@ -1,8 +1,11 @@
+import Link from "next/link";
+import StoryboardForm from "./storyboard-form";
+
 export default function HomePage() {
   return (
     <main className="page">
       <nav className="nav">
-        <a className="brand" href="/">QUBIQ</a>
+        <Link className="brand" href="/">QUBIQ</Link>
         <span className="status">PLATFORM FOUNDATION</span>
       </nav>
 
@@ -16,10 +19,7 @@ export default function HomePage() {
         <div className="platforms">
           <span>WEB</span><span>iOS</span><span>ANDROID</span>
         </div>
-        <p className="note">
-          The platform foundation is under development. Creation tools will
-          appear here as each module is implemented and tested.
-        </p>
+        <StoryboardForm />
       </section>
     </main>
   );
