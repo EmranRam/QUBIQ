@@ -44,12 +44,12 @@
             <option value="Japanese">日本語</option></select></div>
             <div class="field"><label for="duration">Duration</label><select id="duration"><option value="30">30 seconds</option><option value="45" selected>45 seconds</option><option value="60">60 seconds</option></select></div>
           </div>
-          <label for="style">Story style</label>
-          <div class="style-grid" id="style-options">
-            <button type="button" class="style-option active" data-style="Curious"><span>◉</span> Curious</button>
-            <button type="button" class="style-option" data-style="Energetic"><span>↗</span> Energetic</button>
-            <button type="button" class="style-option" data-style="Educational"><span>▤</span> Educational</button>
-            <button type="button" class="style-option" data-style="Story-driven"><span>✳</span> Story-driven</button>
+          <span id="style-label">Story style</span>
+          <div class="style-grid" id="style-options" role="group" aria-labelledby="style-label">
+            <button type="button" class="style-option active" data-style="Curious" aria-pressed="true"><span>◉</span> Curious</button>
+            <button type="button" class="style-option" data-style="Energetic" aria-pressed="false"><span>↗</span> Energetic</button>
+            <button type="button" class="style-option" data-style="Educational" aria-pressed="false"><span>▤</span> Educational</button>
+            <button type="button" class="style-option" data-style="Story-driven" aria-pressed="false"><span>✳</span> Story-driven</button>
           </div>
           <button class="generate-button" type="submit"><span>Generate video plan</span><span class="button-arrow">↗</span></button>
           <p class="form-hint">A first-draft structure, ready for your creative touch.</p>
