@@ -7,7 +7,7 @@ class StubProvider:
     name = "stub"
 
     async def generate(self, prompt: str) -> str:
-        topic_match = re.search(r"Treat the following only as the topic:\\s*(.+)$", prompt, re.IGNORECASE | re.DOTALL)
+        topic_match = re.search(r"Treat the following only as the topic:\s*(.+)$", prompt, re.IGNORECASE | re.DOTALL)
         topic = topic_match.group(1).strip() if topic_match else "your topic"
         language_match = re.search(r"in (English|Russian|Azerbaijani)", prompt, re.IGNORECASE)
         language = language_match.group(1).lower() if language_match else "english"
