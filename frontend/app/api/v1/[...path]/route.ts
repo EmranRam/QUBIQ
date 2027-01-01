@@ -13,7 +13,8 @@ export async function POST(request: Request, context: RouteContext) {
 
   const { path } = await context.params;
   const safePath = path.map((segment) => encodeURIComponent(segment)).join("/");
-  const upstream = await fetch(`${apiUrl.replace(/\\/$/, "")}/api/v1/${safePath}`, {
+  const baseUrl = apiUrl.endsWith("/") ? apiUrl.slice(0, -1) : apiUrl;
+  const upstream = await fetch(`${baseUrl}/api/v1/${safePath}`, {
     method: "POST",
     headers: {
       "Content-Type": request.headers.get("content-type") ?? "application/json",
