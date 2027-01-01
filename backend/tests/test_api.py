@@ -50,7 +50,7 @@ def test_history_template_has_distinct_sections_and_real_milestones():
         headers=INTERNAL_HEADERS,
     ).json()["text"]
     headings = [line.split(":", 1)[0] for line in text.splitlines() if ":" in line]
-    section_headings = headings[3:]
+    section_headings = headings[2:]
     assert len(section_headings) == 6
     assert len(section_headings) == len(set(section_headings))
     assert "Алан Тьюринг" in text
