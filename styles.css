@@ -23,7 +23,7 @@ h1{font-size:clamp(48px,7vw,82px);line-height:.99;letter-spacing:-.065em;margin:
 .panel-heading>div{display:flex;align-items:center;gap:11px}
 .step{font-size:10px;color:#9c8aff;border:1px solid #6956a8;border-radius:6px;padding:5px 6px}
 h2{font-size:17px;margin:0;font-weight:700;letter-spacing:-.02em}
-label{display:block;font-size:12px;font-weight:600;color:#dce0eb;margin-bottom:9px}
+label,#style-label{display:block;font-size:12px;font-weight:600;color:#dce0eb;margin-bottom:9px}
 textarea,select{width:100%;background:#0b0f18;border:1px solid #2a3142;border-radius:9px;color:var(--text);font:inherit;font-size:13px;padding:13px;outline:none;transition:border .2s}
 textarea{resize:vertical;min-height:92px;line-height:1.5}
 textarea:focus,select:focus{border-color:#9b82ff}
