@@ -38,7 +38,39 @@ def test_storyboard_uses_topic_aware_stub_by_default():
     assert "История искусственного интеллекта" in payload["text"]
     assert "60 seconds" in payload["text"]
     assert "Зацепка:" in payload["text"]
-    assert "Главная мысль:" in payload["text"]
+    assert "Поворотный момент:" in payload["text"]
+    assert "1950" in payload["text"]
+    assert "1956" in payload["text"]
+
+
+def test_history_template_has_distinct_sections_and_real_milestones():
+    text = client.post(
+        "/api/v1/storyboard",
+        json={"topic": "История искусственного интеллекта", "language": "Russian"},
+        headers=INTERNAL_HEADERS,
+    ).json()["text"]
+    headings = [line.split(":", 1)[0] for line in text.splitlines() if ":" in line]
+    section_headings = headings[2:]
+    assert len(section_headings) == 6
+    assert len(section_headings) == len(set(section_headings))
+    assert "Алан Тьюринг" in text
+    assert "Дартмут" in text
+
+
+def test_topic_categories_use_different_structures():
+    history = client.post(
+        "/api/v1/storyboard",
+        json={"topic": "История космонавтики", "language": "Russian"},
+        headers=INTERNAL_HEADERS,
+    ).json()["text"]
+    technology = client.post(
+        "/api/v1/storyboard",
+        json={"topic": "Технологии солнечных панелей", "language": "Russian"},
+        headers=INTERNAL_HEADERS,
+    ).json()["text"]
+    assert "Ключевые события:" in history
+    assert "Принцип работы:" in technology
+    assert history != technology
 
 
 def test_stub_output_changes_with_topic():
@@ -60,16 +92,20 @@ def test_stub_output_changes_with_topic():
 def test_stub_supports_english_and_azerbaijani():
     english = client.post(
         "/api/v1/storyboard",
-        json={"topic": "space", "language": "English"},
+        json={"topic": "History of artificial intelligence", "language": "English"},
         headers=INTERNAL_HEADERS,
     ).json()["text"]
     azerbaijani = client.post(
         "/api/v1/storyboard",
-        json={"topic": "kosmos", "language": "Azerbaijani"},
+        json={"topic": "Süni intellekt tarixi", "language": "Azerbaijani"},
         headers=INTERNAL_HEADERS,
     ).json()["text"]
     assert "Hook:" in english
+    assert "1956" in english
     assert "Diqqət:" in azerbaijani
+    assert "1956" in azerbaijani
+    assert "AI model was called" in english
+    assert "AI modeli çağırılmayıb" in azerbaijani
 
 
 def test_blank_topic_is_rejected():
