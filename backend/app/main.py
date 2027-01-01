@@ -1,3 +1,4 @@
+import logging
 from typing import Literal
 
 from fastapi import FastAPI, Request
@@ -6,6 +7,8 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from .providers import ProviderError, get_provider
+
+logger = logging.getLogger("qubiq.api")
 
 app = FastAPI(
     title="QUBIQ API",
@@ -20,6 +23,8 @@ def error_response(status: int, code: str, message: str) -> JSONResponse:
 
 @app.exception_handler(ProviderError)
 async def provider_error(_: Request, error: ProviderError) -> JSONResponse:
+    # Log only a stable error code; never log prompts, credentials or provider response bodies.
+    logger.warning("Text provider request failed: code=%s", error.code)
     status = 503 if error.code == "provider_not_configured" else 502
     return error_response(status, error.code, error.message)
 
