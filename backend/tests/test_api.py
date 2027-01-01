@@ -2,6 +2,8 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.providers.anthropic import extract_message_text
+from app.providers.base import ProviderError
 
 client = TestClient(app)
 
@@ -20,6 +22,7 @@ def test_storyboard_uses_stub_by_default():
     response = client.post("/api/v1/storyboard", json={"topic": "ocean"})
     assert response.status_code == 200
     assert response.json()["provider"] == "stub"
+    assert "DEMO" in response.json()["text"]
     assert "ocean" in response.json()["text"]
 
 
@@ -34,3 +37,21 @@ def test_missing_key_is_reported(monkeypatch):
     response = client.post("/api/v1/storyboard", json={"topic": "ocean"})
     assert response.status_code == 503
     assert response.json()["error"]["code"] == "provider_not_configured"
+
+
+def test_anthropic_complete_response_is_extracted():
+    payload = {
+        "stop_reason": "end_turn",
+        "content": [{"type": "text", "text": "A complete script."}],
+    }
+    assert extract_message_text(payload) == "A complete script."
+
+
+def test_anthropic_truncated_response_is_rejected():
+    payload = {
+        "stop_reason": "max_tokens",
+        "content": [{"type": "text", "text": "An incomplete script."}],
+    }
+    with pytest.raises(ProviderError) as error:
+        extract_message_text(payload)
+    assert error.value.code == "provider_incomplete"
