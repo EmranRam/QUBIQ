@@ -30,8 +30,12 @@ class StubProvider:
     @classmethod
     def _is_ai_history(cls, topic: str) -> bool:
         value = cls._normalize(topic)
-        ai_terms = ("искусственный интеллект", "artificial intelligence", "süni intellekt")
-        return any(term in value for term in ai_terms) or re.search(r"\bai\b", value) is not None
+        return (
+            ("искусственн" in value and "интеллект" in value)
+            or ("artificial" in value and "intelligence" in value)
+            or ("süni" in value and "intellekt" in value)
+            or re.search(r"\bai\b", value) is not None
+        )
 
     async def generate(self, prompt: str) -> str:
         topic_match = re.search(
