@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: qubiq-preview-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: QUBIQ_INTERNAL_TOKEN
+        generateValue: true
+      - key: QUBIQ_TEXT_PROVIDER
+        value: stub
+
+  - type: web
+    name: qubiq-preview-web
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: QUBIQ_API_URL
+        fromService:
+          name: qubiq-preview-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: QUBIQ_API_TOKEN
+        fromService:
+          name: qubiq-preview-api
+          type: web
+          envVarKey: QUBIQ_INTERNAL_TOKEN
+      - key: QUBIQ_ACCESS_USERNAME
+        value: qubiq-preview
+      - key: QUBIQ_ACCESS_PASSWORD
+        generateValue: true
