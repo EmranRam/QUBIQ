@@ -1,4 +1,6 @@
 import logging
+import os
+import secrets
 from typing import Literal
 
 from fastapi import FastAPI, Request
@@ -19,6 +21,16 @@ app = FastAPI(
 
 def error_response(status: int, code: str, message: str) -> JSONResponse:
     return JSONResponse(status_code=status, content={"error": {"code": code, "message": message}})
+
+
+@app.middleware("http")
+async def protect_api(request: Request, call_next):
+    if request.url.path.startswith("/api/"):
+        expected = os.getenv("QUBIQ_INTERNAL_TOKEN")
+        supplied = request.headers.get("x-qubiq-internal-token", "")
+        if not expected or not secrets.compare_digest(supplied, expected):
+            return error_response(401, "unauthorized", "This API is available only through the QUBIQ preview.")
+    return await call_next(request)
 
 
 @app.exception_handler(ProviderError)
