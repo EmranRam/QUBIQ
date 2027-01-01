@@ -45,5 +45,5 @@ class StubProvider:
             )
             heading = "DEMO SCRIPT — local template, no AI model was called"
 
-        body = "\\n\\n".join(f"{label}: {text}" for label, text in sections)
-        return f"{heading}\\n\\nTopic: {topic}\\nDuration: {duration} seconds\\n\\n{body}"
+        body = "\n\n".join(f"{label}: {text}" for label, text in sections)
+        return f"{heading}\n\nTopic: {topic}\nDuration: {duration} seconds\n\n{body}"
