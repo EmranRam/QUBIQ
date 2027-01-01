@@ -25,12 +25,51 @@ def test_api_rejects_requests_without_internal_token():
     assert response.status_code == 401
 
 
-def test_storyboard_uses_stub_by_default():
-    response = client.post("/api/v1/storyboard", json={"topic": "ocean"}, headers=INTERNAL_HEADERS)
+def test_storyboard_uses_topic_aware_stub_by_default():
+    response = client.post(
+        "/api/v1/storyboard",
+        json={"topic": "История искусственного интеллекта", "language": "Russian", "duration": 60},
+        headers=INTERNAL_HEADERS,
+    )
     assert response.status_code == 200
-    assert response.json()["provider"] == "stub"
-    assert "DEMO" in response.json()["text"]
-    assert "ocean" in response.json()["text"]
+    payload = response.json()
+    assert payload["provider"] == "stub"
+    assert "AI-модель не вызывалась" in payload["text"]
+    assert "История искусственного интеллекта" in payload["text"]
+    assert "60 seconds" in payload["text"]
+    assert "Зацепка:" in payload["text"]
+    assert "Главная мысль:" in payload["text"]
+
+
+def test_stub_output_changes_with_topic():
+    first = client.post(
+        "/api/v1/storyboard",
+        json={"topic": "космос", "language": "Russian"},
+        headers=INTERNAL_HEADERS,
+    ).json()["text"]
+    second = client.post(
+        "/api/v1/storyboard",
+        json={"topic": "роботы", "language": "Russian"},
+        headers=INTERNAL_HEADERS,
+    ).json()["text"]
+    assert first != second
+    assert "космос" in first
+    assert "роботы" in second
+
+
+def test_stub_supports_english_and_azerbaijani():
+    english = client.post(
+        "/api/v1/storyboard",
+        json={"topic": "space", "language": "English"},
+        headers=INTERNAL_HEADERS,
+    ).json()["text"]
+    azerbaijani = client.post(
+        "/api/v1/storyboard",
+        json={"topic": "kosmos", "language": "Azerbaijani"},
+        headers=INTERNAL_HEADERS,
+    ).json()["text"]
+    assert "Hook:" in english
+    assert "Diqqət:" in azerbaijani
 
 
 def test_blank_topic_is_rejected():
