@@ -9,4 +9,6 @@ Python + FastAPI service shared by Web, iOS, and Android.
 3. From this directory run: `uvicorn app.main:app --reload`.
 4. Check `http://127.0.0.1:8000/health`.
 
-The current service only exposes health and API-root endpoints. Authentication, persistence, AI providers, and media processing are not implemented yet.
+Endpoints: `/health`, `/api/v1`, `POST /api/v1/storyboard`. The default provider is an offline stub. There is no authentication or rate limiting yet, so do not expose this service publicly with a real API key.
+
+Tests: `pip install -r requirements-dev.txt && pytest`. Configuration: see `.env.example`.
